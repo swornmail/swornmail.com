@@ -1,11 +1,10 @@
 name: Public boundary
 
-# This repository is public. The SwornMail protocol is open; the reputation
-# feed and anything behind a paid tier, a login, or a customer console is not,
-# and lives in a private repository.
+# This repository is public and covers the open SwornMail protocol only. Private
+# work lives in private repositories.
 #
 # That boundary is currently held by everyone remembering it. This is the
-# backstop: it fails the build if commercial identifiers appear in a public
+# backstop: it fails the build if private identifiers appear in a public
 # repository, so a mistake is caught before merge rather than after a reader
 # finds it. A leak here is not revertible in any meaningful sense — the
 # content is public the moment it is pushed, and rewriting history does not
@@ -37,14 +36,11 @@ jobs:
           PRIVATE_IDENTIFIERS: ${{ secrets.PRIVATE_IDENTIFIERS }}
           FROM_FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
         run: |
-          # Names that only exist on the commercial side. Any occurrence in a
+          # Names that only exist in private repositories. Any occurrence in a
           # public repository is a boundary failure.
           #
-          # Deliberately NOT matched: the words "commercial", "feed" and
-          # "reputation" on their own. Public material is allowed — and
-          # expected — to state that a separate commercial reputation service
-          # exists and is not part of the protocol. Banning the vocabulary
-          # would push the site toward hiding that, which is worse.
+          # Deliberately NOT matched: ordinary words such as "feed" and
+          # "reputation", which the protocol legitimately discusses.
           patterns='sworn-feed|sworn_feed|SWORN_FEED_|submitter-keys|admin-key'
 
           # The rest of the private-side names are in a repository secret, so
@@ -89,8 +85,7 @@ jobs:
             # whole, not the one name that matched.
             cut -d: -f1,2 /tmp/hits
             echo
-            echo "The feed, its console, and anything behind a paid tier or login"
-            echo "belong in a private repo."
+            echo "Private work belongs in a private repo."
             exit 1
           elif [ "$rc" -ne 1 ]; then
             echo "::error::the boundary pattern did not compile, so nothing was checked"
@@ -120,12 +115,10 @@ jobs:
           fi
           echo "no credential patterns"
 
-      - name: The rendered site names no commercial service
+      - name: The rendered site is protocol-only
         run: |
-          # Val's decision, 2026-08-24: swornmail.com is protocol-only and
-          # carries no reference to the commercial feed at all — not even as a
-          # limitation. This check pins that decision so it cannot drift back
-          # in during a later content edit.
+          # The site is protocol-only. This check pins that so other material
+          # cannot drift in during a later content edit.
           #
           # Scoped to app/, the rendered site. The README is developer-facing
           # and has to be able to state the rule it is enforcing. As of
@@ -136,7 +129,7 @@ jobs:
           rc=0
           git grep -nIE 'commercial|pricing|subscription|paid tier|paywall|billing|customer console' -- app/ > /tmp/comm || rc=$?
           if [ "$rc" -eq 0 ]; then
-            echo "::error::the public site references a commercial offering"
+            echo "::error::the site contains wording outside the protocol"
             cat /tmp/comm
             echo
             echo "swornmail.com is protocol-only."

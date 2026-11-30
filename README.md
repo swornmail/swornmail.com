@@ -1,17 +1,13 @@
 # swornmail.com
 
-The public marketing site for the SwornMail protocol. Advocacy, not commerce.
+The public site for the SwornMail protocol.
 
-**The site is protocol-only.** It carries no reference to the commercial
-reputation feed at all — not even as a limitation (Val, 2026-08-24). The
-`public-boundary` workflow enforces that: it fails the build if commercial
-language appears under `app/`, if private-side identifiers or credential
-patterns appear anywhere, or if the copy starts claiming adoption that does not
-exist.
+**The site is protocol-only.** The `public-boundary` workflow enforces that: it
+fails the build if wording outside the protocol appears under `app/`, if private
+identifiers or credential patterns appear anywhere, or if the copy starts
+claiming adoption that does not exist.
 
-The footer credits Val Kafedzhy as maintainer. There is no company name in any
-public material: the protocol is presented on its own terms, and naming the
-commercial entity alongside it invites the inference that the two are a package.
+The footer credits Val Kafedzhy as maintainer.
 
 Next.js static export, Tailwind, published to Cloudflare Pages by GitHub
 Actions on merge to `main`.
