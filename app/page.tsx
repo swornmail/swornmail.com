@@ -738,8 +738,8 @@ export default function Home() {
                   </li>
                   <li>
                     The SMTP extension mode needs software that speaks the
-                    extension; a milter cannot advertise it, because milters run
-                    after the command phase.
+                    extension; a milter cannot advertise it, because milters can
+                    watch the SMTP conversation but cannot extend it.
                   </li>
                   <li>
                     Post-quantum signatures are designed for but not yet
