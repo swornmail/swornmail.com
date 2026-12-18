@@ -229,8 +229,11 @@ jobs:
         # A half-configured repository skips the publish rather than failing a
         # run for a reason that is not a defect.
         if: env.CF_TOKEN != '' && env.CF_ACCOUNT != ''
-        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3.15.0
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
+          # v4 installs the latest Wrangler unless told otherwise; pinned so a
+          # publish never picks up a release nobody has looked at.
+          wranglerVersion: "4.173.1"
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy out --project-name=swornmail-com --branch=main
