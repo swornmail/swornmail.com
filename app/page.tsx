@@ -698,14 +698,15 @@ export default function Home() {
                 <ul className="list-disc pl-[1.1rem] [&>li]:mb-1.5">
                   <li>
                     The <C>-01</C> wire format is frozen: token bytes and the
-                    record format do not change, and conformance vectors are
-                    only ever appended. Within <C>-01</C>, what verifiers
-                    accept has been corrected, for example where two
-                    implementations read the same record differently; the{" "}
+                    record format do not change, and published vector cases
+                    stay byte-identical as new ones are added. Within{" "}
+                    <C>-01</C>, what verifiers accept has been corrected, for
+                    example where two implementations read the same record
+                    differently (see the{" "}
                     <a href="https://github.com/swornmail/spec/blob/main/CHANGELOG.md" className={LINK}>
                       spec changelog
-                    </a>{" "}
-                    lists each change.
+                    </a>
+                    ).
                   </li>
                   <li>
                     123 conformance vectors (74 token, 39 record, 10 policy
