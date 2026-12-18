@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { OG_IMAGE } from "./og";
+
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://swornmail.com"),
@@ -10,17 +12,18 @@ export const metadata: Metadata = {
   // Kept under 160 characters, where search results start truncating.
   description:
     "SwornMail is an open protocol for IPv6 email reputation: an operator attests that a prefix is one accountable entity, staked on its domain. Fail-open.",
-  // No image is referenced on purpose: a preview fetcher pulling an image is
-  // still an external request, and there is no product screenshot worth
-  // showing because there is no product.
+  // The preview image is a same-origin static file (public/og.png), so a
+  // preview fetcher's request stays on this site. It is rendered from the
+  // seal and the opening line; regenerate it if either changes.
   openGraph: {
     type: "website",
     url: "https://swornmail.com/",
     title: "SwornMail: an accountable unit for IPv6 mail",
     description:
       "IP reputation is arithmetically dead against 2^64 addresses. SwornMail lets the sender declare the accountable unit, and stake a domain name on it.",
+    images: [OG_IMAGE],
   },
-  twitter: { card: "summary" },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
   // Same-origin SVG favicon. Still no external request, and unlike the data:
   // URI it replaces, it is a URL a search engine can fetch and show.
   icons: { icon: "/favicon.svg" },
@@ -32,7 +35,8 @@ export const metadata: Metadata = {
  * IPv6 sender reputation is supposed to work.
  *
  * Every claim here is one the page already makes. Nothing asserts adoption,
- * an organisation, or a product, because none of those exist.
+ * an organisation, or a product, because none of those exist. This is the
+ * site-wide part; each page adds its own entity (app/json-ld.tsx).
  */
 const structuredData = {
   "@context": "https://schema.org",
@@ -51,21 +55,9 @@ const structuredData = {
       "@type": "Person",
       "@id": "https://swornmail.com/#maintainer",
       name: "Val Kafedzhy",
-      url: "https://github.com/swornmail",
-    },
-    {
-      "@type": "TechArticle",
-      "@id": "https://swornmail.com/#article",
-      isPartOf: { "@id": "https://swornmail.com/#website" },
-      headline: "IP reputation is arithmetically dead on IPv6",
-      description:
-        "SwornMail lets a sending operator publish a signed, verifiable claim that an IPv6 prefix is one accountable entity, so receivers get a stable reputation unit instead of 2^64 unusable addresses.",
-      author: { "@id": "https://swornmail.com/#maintainer" },
-      license: "https://www.apache.org/licenses/LICENSE-2.0",
-      about: [
-        { "@type": "Thing", name: "Email authentication" },
-        { "@type": "Thing", name: "IPv6 sender reputation" },
-      ],
+      // The author's own site, as in LICENSE.md; github.com/swornmail is the
+      // project, not the person.
+      url: "https://vkafed.com",
     },
   ],
 };

@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
  * server-rendered HTML and selectable without JavaScript; the button is
  * hidden by CSS until the bootstrap script marks the page `.js`.
  */
-export function CopyCommand({ command }: { command: string }) {
+export function CopyCommand({ command, label }: { command: string; label?: string }) {
   const [state, setState] = useState<"idle" | "copied" | "selected">("idle");
   const codeRef = useRef<HTMLElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -40,24 +40,26 @@ export function CopyCommand({ command }: { command: string }) {
     timer.current = setTimeout(() => setState("idle"), 3000);
   }
 
+  let message = "";
+  if (state === "copied") message = label ? `${label} copied.` : "Command copied.";
+  if (state === "selected") message = label ? "Text selected. Copy it with your keyboard." : "Command selected; copy it with your keyboard.";
+
   return (
     <>
       <div className="command">
         <code ref={codeRef}>{command}</code>
-        <button type="button" className="copy" onClick={copy} aria-label={`Copy the command: ${command}`}>
+        <button type="button" className="copy" onClick={copy} aria-label={label ? `Copy ${label}` : `Copy the command: ${command}`}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
             <rect x="8.5" y="8.5" width="12" height="13" rx="1.5" />
             <path d="M15.5 6V3.5h-12v13H6" />
           </svg>
-          <span>{state === "copied" ? "Copied" : "Copy"}</span>
+          {/* The visible label stays "Copy" so it always matches the button's
+              accessible name; the live status below announces the result. */}
+          <span>Copy</span>
         </button>
       </div>
       <p className="copy-status" role="status">
-        {state === "copied"
-          ? "Command copied."
-          : state === "selected"
-            ? "Command selected; copy it with your keyboard."
-            : ""}
+        {message}
       </p>
     </>
   );

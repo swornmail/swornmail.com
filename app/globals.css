@@ -230,6 +230,9 @@
 
   .content {
     min-width: 0;
+    /* The seal behind the opening hangs past the right edge on purpose;
+       clip it there instead of letting it widen the page. */
+    overflow-x: clip;
   }
 
   .rail {
@@ -326,6 +329,71 @@
 
   .intro {
     padding-top: clamp(1.75rem, 3vw, 3rem);
+    position: relative;
+  }
+
+  /* ---- seal ------------------------------------------------------------------
+     Behind the opening it is a watermark: large, tilted, low contrast, and
+     cut by the top edge, so it reads as an embossed stamp on the sheet rather
+     than an element to look at. Everything in .intro sits above it. Phones
+     have no empty corner to spare, so it only appears from 48rem up. */
+  .seal-ring {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+  }
+  .seal-micro {
+    font-family: var(--font-sans);
+    font-size: 6.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .seal-name {
+    font-family: var(--font-serif);
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+  .seal-small {
+    font-family: var(--font-mono);
+    font-size: 17px;
+    letter-spacing: 0.06em;
+  }
+  .seal-intro {
+    display: none;
+  }
+  @media (min-width: 48rem) {
+    .seal-intro {
+      display: block;
+      position: absolute;
+      z-index: 0;
+      top: -5.5rem;
+      right: -2.5rem;
+      width: clamp(17rem, 24vw, 23rem);
+      color: var(--color-wire);
+      opacity: 0.24;
+      transform: rotate(-12deg);
+      pointer-events: none;
+    }
+    .intro > :not(.seal) {
+      position: relative;
+      z-index: 1;
+    }
+  }
+  :root[data-theme="dark"] .seal-intro {
+    opacity: 0.22;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .seal-intro {
+      opacity: 0.22;
+    }
+  }
+  .seal-foot {
+    display: block;
+    width: 4.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--color-wire);
   }
   .intro h1 {
     font-family: var(--font-serif);
@@ -333,6 +401,15 @@
     font-size: clamp(3.4rem, 5.4vw, 5.25rem);
     line-height: 1;
     letter-spacing: -0.035em;
+  }
+  /* The home page's headline is a question, about three times longer than
+     a page title, so it is set smaller and balanced over two lines. */
+  .intro h1.question {
+    font-size: clamp(2.6rem, 4.1vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    max-width: 19ch;
+    text-wrap: balance;
   }
   .definition {
     margin: 0.8rem 0 1.25rem;
@@ -812,23 +889,28 @@
     margin-top: 0.5rem;
   }
 
-  /* The /64 scale figure. The hairline at the left is the entire IPv4
-     address space drawn at the bar's scale, except about four million times
-     too wide to be honest, which is the point the caption makes. */
+  /* The /64 scale figure. The bar is one /64, in the wire green; the
+     marked line at its left edge is the entire IPv4 address space at the
+     same scale, except billions of times too wide to be honest, which is
+     the point the caption makes. The line and its label share the ink
+     colour, the bar and its label the wire green, so each label points at
+     its own part. */
   .scale-bar {
     height: 2.5rem;
     max-width: 44rem;
     border: 1px solid var(--color-wire);
-    background: repeating-linear-gradient(90deg, var(--color-plot) 0 6px, transparent 6px 12px);
+    background:
+      repeating-linear-gradient(90deg, transparent 0 6px, color-mix(in srgb, var(--color-wire) 22%, transparent) 6px 7px),
+      color-mix(in srgb, var(--color-wire) 30%, var(--color-page));
     position: relative;
   }
-  .scale-bar::after {
+  .scale-bar::before {
     content: "";
     position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 1px;
+    left: -1px;
+    top: -0.55rem;
+    bottom: -0.55rem;
+    width: 3px;
     background: var(--color-ink);
   }
   .scale-legend {
@@ -838,7 +920,14 @@
     max-width: 44rem;
     margin-top: 0.4rem;
     font-size: 0.875rem;
-    color: var(--color-sub);
+  }
+  .legend-v4 {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+  .legend-unit {
+    color: var(--color-wire);
+    font-weight: 600;
   }
 
   .with-arrow {
@@ -970,7 +1059,9 @@
     }
   }
 
-  @media (max-width: 47.5rem) {
+  /* Up to iPad portrait (820px) the rail moves to a top bar, so the trace
+     gets the full width; beside a rail its wire values break mid-name. */
+  @media (max-width: 56rem) {
     .frame {
       display: block;
     }
@@ -1005,6 +1096,9 @@
       white-space: nowrap;
       overflow-x: auto;
       scrollbar-width: none;
+      /* Fade the last link so a cut-off one reads as "scroll for more". */
+      mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+      padding-right: 1.5rem;
     }
     .rail nav a,
     .rail nav a.gap {
@@ -1160,5 +1254,105 @@ html:not(.js) .copy {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ---- 404 ------------------------------------------------------------------- */
+.not-found-trace {
+  max-width: 34rem;
+  margin: 1.25rem 0;
+}
+.not-found-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  list-style: none;
+  padding: 0;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 56rem) {
+  .intro h1.question {
+    font-size: clamp(2rem, 8.2vw, 2.9rem);
+  }
+}
+
+/* ---- touch targets -----------------------------------------------------------
+   Standalone controls get at least 44 x 44 CSS px of clickable area (WCAG
+   2.5.5). Links inside running prose are exempt and keep their line height. */
+.rail nav a,
+.theme-toggle,
+.intro .copy,
+.draft-link,
+.rec-modes button,
+.rec-submit,
+.rec-option,
+.rec-field input,
+.rec-field select {
+  min-height: 44px;
+}
+.rail nav a,
+.draft-link,
+.site-foot li a,
+ul.plain li > a,
+.not-found-links a,
+.standalone-link {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.rec-field textarea {
+  min-height: 44px;
+}
+.rec-option {
+  align-items: center;
+}
+.rec-option input {
+  align-self: center;
+  margin-top: 0;
+}
+.site-foot li a {
+  min-height: 44px;
+}
+.site-foot li + li {
+  margin-top: 0;
+}
+.copy {
+  min-height: 44px;
+  min-width: 44px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+/* In the phone top bar the links sit in a horizontal scroller. Without
+   this, flex shrinks each link to its 44px minimum while its text keeps its
+   full width, and neighbouring labels draw over each other. */
+@media (max-width: 56rem) {
+  .rail nav a {
+    flex: 0 0 auto;
+  }
+}
+
+/* The opening command is short enough to wrap on a phone instead of
+   scrolling inside a box a keyboard user cannot reach. */
+@media (max-width: 30rem) {
+  .intro .command code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    overflow-x: visible;
+  }
+}
+
+/* Between iPad portrait and a wide desktop the rail is about 13rem wide;
+   the wordmark shrinks with it so it stays inside the rail's padding. */
+.brand {
+  font-size: clamp(1.3rem, 1.85vw, 1.75rem);
+}
+@media (max-width: 56rem) {
+  .brand {
+    font-size: 1.45rem;
   }
 }

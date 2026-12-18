@@ -1,24 +1,11 @@
 import { CopyCommand } from "./copy-command";
-import { DRAFT_SENTENCE, DRAFT_SHORT } from "./status";
-import { ThemeToggle } from "./theme-toggle";
+import { Seal } from "./seal";
+import { DRAFT_SENTENCE } from "./status";
+import { Rail } from "./rail";
+import { HOME_ARTICLE, JsonLd } from "./json-ld";
 
 function C({ children }: { children: React.ReactNode }) {
   return <code className="inline-code">{children}</code>;
-}
-
-/* The brand mark is two lifelines with one message crossing between them:
-   the chart the page is built on, at the size of a favicon. */
-function Mark() {
-  return (
-    <svg viewBox="0 0 38 38" fill="none" aria-hidden="true">
-      <path d="M6 4v30M32 4v30" stroke="currentColor" strokeWidth="2" strokeDasharray="2 3" />
-      <path d="M6 14h21" stroke="currentColor" strokeWidth="3" />
-      <path d="M25 10l6 4-6 4z" fill="currentColor" />
-      <circle cx="6" cy="14" r="3" fill="currentColor" />
-      <path d="M32 25H11" stroke="currentColor" strokeWidth="3" strokeDasharray="4 3" />
-      <path d="M13 21l-6 4 6 4z" fill="currentColor" />
-    </svg>
-  );
 }
 
 /* One message on the trace. `ab` runs between the two MTAs; `bc` is a
@@ -72,41 +59,21 @@ const DEPLOY_COMMAND = "sworn keygen --selector 2026a";
 export default function Home() {
   return (
     <>
+      <JsonLd data={HOME_ARTICLE} />
       <a href="#main" className="skip">
         Skip to content
       </a>
 
       <div className="frame">
-        <header className="rail">
-          <div className="rail-inner">
-            <a href="/" className="brand">
-              <Mark />
-              SwornMail
-            </a>
-            <ThemeToggle />
-            <nav aria-label="Primary">
-              <a href="#problem">The /64 problem</a>
-              <a href="#how">How it works</a>
-              <a href="#deploy">Deploy</a>
-              <a href="#status">Status</a>
-              <a href="https://swornmail.dev/" className="gap">
-                Docs
-              </a>
-              <a href="https://github.com/swornmail">GitHub</a>
-            </nav>
-            <p className="rail-note">
-              <strong>{DRAFT_SHORT}</strong>
-              No public deployments yet. Fail-open by design.
-            </p>
-          </div>
-        </header>
+        <Rail />
 
         <div className="content">
         <main id="main">
           <div className="sheet">
             {/* ============ opening: one connection, traced ============ */}
             <div className="intro">
-              <h1>Before message data.</h1>
+              <Seal id="seal-intro" className="seal seal-intro" />
+              <h1 className="question">Which operator stands behind this IPv6 connection?</h1>
               <p className="definition">
                 Operators publish, in DNS, which IPv6 prefix they answer for;
                 receivers check it at connection time and key reputation on{" "}
@@ -169,8 +136,9 @@ export default function Home() {
                 reverse zone of the enclosing /64 or /48. A search that
                 completes without a confirming policy gives <C>none</C>; a
                 timeout, SERVFAIL or exhausted query budget gives{" "}
-                <C>temperror</C>; a malformed record gives <C>permerror</C>. The
-                PTR name is shortened; the full name has 32 nibbles. Addresses
+                <C>temperror</C>. A malformed record confirms nothing, and the
+                search moves on to the next candidate. The PTR name is
+                shortened; the full name has 32 nibbles. Addresses
                 are from the documentation range <C>2001:db8::/32</C>. The
                 protocol allows this check at connection time; the Postfix
                 milter evaluates at end of message.
@@ -191,16 +159,16 @@ export default function Home() {
                   <div
                     className="scale-bar"
                     role="img"
-                    aria-label="A bar representing one IPv6 /64. The entire IPv4 address space, drawn at the same scale, would be one 2 to the 32nd of its width, far narrower than a pixel; the hairline at the far left is drawn much too wide."
+                    aria-label="A bar representing one IPv6 /64. The entire IPv4 address space, drawn at the same scale, would be one 2 to the 32nd of its width, far narrower than a pixel; the marked line at the far left is drawn much too wide."
                   />
                   <div className="scale-legend" aria-hidden="true">
-                    <span className="with-arrow"><Arrow left />the entire IPv4 internet</span>
-                    <span className="with-arrow">one /64<Arrow /></span>
+                    <span className="with-arrow legend-v4"><Arrow left />the entire IPv4 internet</span>
+                    <span className="with-arrow legend-unit">one /64<Arrow /></span>
                   </div>
                   <figcaption className="caption">
                     Drawn to scale, the whole IPv4 address space is 1/2
                     <sup>32</sup> of this bar, far narrower than any pixel on any
-                    screen. The hairline on the left is drawn billions of times
+                    screen. The line on the left is drawn tens of millions of times
                     too wide.
                   </figcaption>
                 </figure>
@@ -314,9 +282,10 @@ export default function Home() {
                   <div>
                     <dt>Signed token</dt>
                     <dd>
-                      An SMTP extension carries a compact token, signed with the
-                      key in the key record and verified statelessly at
-                      connection time, for stronger source authenticity.
+                      An SMTP extension carries a compact token, signed with
+                      the operator&rsquo;s private key and verified statelessly
+                      at connection time against the public key in the key
+                      record, for stronger source authenticity.
                       Optional, and it requires software that speaks the
                       extension.
                     </dd>
@@ -418,9 +387,10 @@ export default function Home() {
                   </code>
                 </pre>
                 <p className="caption">
-                  The command also prints a DNS-panel form of each record, for
+                  The command also prints a DNS-panel form of the key and
+                  policy records, for
                   providers without zone-file editing, and <C>--json</C> for a
-                  provider API.
+                  provider API. You can also <a href="/records/">generate or check your records in the browser</a>.
                 </p>
 
                 <h3>Publish them, then check from anywhere</h3>
@@ -687,7 +657,7 @@ export default function Home() {
                       tell us right now.
                     </p>
                     <p className="mt-3">
-                      <a href="mailto:val@sworn.email">val@sworn.email</a>
+                      <a href="mailto:val@sworn.email" className="standalone-link">val@sworn.email</a>
                     </p>
                   </div>
                 </div>
@@ -863,6 +833,7 @@ export default function Home() {
           </div>
         </main>
             <footer className="site-foot sheet">
+              <Seal id="seal-foot" className="seal seal-foot" detail={false} />
               <div className="cols">
                 <div>
                   <h2>Protocol</h2>
