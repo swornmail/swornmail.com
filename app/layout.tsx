@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   // Declared explicitly because `trailingSlash: true` means /deploy and
   // /deploy/ both resolve; without this a crawler picks its own winner.
   alternates: { canonical: "/" },
-  title: "SwornMail — an accountable unit for IPv6 mail",
+  title: "SwornMail: an accountable unit for IPv6 mail",
   // Kept under 160 characters, where search results start truncating.
   description:
     "SwornMail is an open protocol for IPv6 email reputation: an operator attests that a prefix is one accountable entity, staked on its domain. Fail-open.",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "https://swornmail.com/",
-    title: "SwornMail — an accountable unit for IPv6 mail",
+    title: "SwornMail: an accountable unit for IPv6 mail",
     description:
       "IP reputation is arithmetically dead against 2^64 addresses. SwornMail lets the sender declare the accountable unit, and stake a domain name on it.",
   },

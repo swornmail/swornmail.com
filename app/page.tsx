@@ -84,7 +84,7 @@ export default function Home() {
                 href="#deploy"
                 className="rounded bg-accent px-[1.1rem] py-[0.55rem] text-[0.9375rem] font-medium text-btn-ink hover:bg-accent-deep"
               >
-                Deploy in 5 minutes
+                Deploy in three commands
               </a>
               <a href="https://github.com/swornmail/spec" className={`text-[0.9375rem] ${LINK}`}>
                 Read the Internet-Draft&nbsp;→
@@ -99,8 +99,8 @@ export default function Home() {
             <p className={LABEL}>The problem</p>
             <h2 className={H2}>One allocation. Eighteen quintillion addresses.</h2>
             <p className={LEDE}>
-              A single IPv6 /64 — the ordinary subnet boundary, the one every
-              SLAAC network uses — contains 18,446,744,073,709,551,616
+              A single IPv6 /64 (the ordinary subnet boundary, the one every
+              SLAAC network uses) contains 18,446,744,073,709,551,616
               addresses.
             </p>
 
@@ -129,7 +129,7 @@ export default function Home() {
                 <p>
                   A sender rotating source addresses never repeats one.
                   Per-address listings never catch up, and per-address lookups
-                  approach a 100% cache-miss rate — degrading the blocklist
+                  approach a 100% cache-miss rate, which degrades the blocklist
                   infrastructure itself.
                 </p>
               </div>
@@ -139,8 +139,8 @@ export default function Home() {
                   Aggregate at /64 and you punish shared infrastructure.
                   Aggregate wider and you punish an entire provider for one
                   tenant. Since RFC 9977, an address holder can publish how
-                  large its end-sites are — the size of the unit. It still does
-                  not tell you who is accountable for one.
+                  large its end-sites are, which is the size of the unit. It
+                  still does not tell you who is accountable for one.
                 </p>
               </div>
               <div>
@@ -230,7 +230,7 @@ export default function Home() {
                 <ol className="list-decimal pl-[1.1rem] text-sm [&>li]:mb-1.5 [&>li:last-child]:mb-0">
                   <li>Discover the operator accountable for the source address</li>
                   <li>Fetch the policy record that operator publishes</li>
-                  <li>Confirm the address really falls inside the attested prefix</li>
+                  <li>Confirm the address falls inside the attested prefix</li>
                   <li>
                     Key reputation on <C>2001:db8:f00:1234::/64</C>
                   </li>
@@ -281,7 +281,7 @@ export default function Home() {
                 <strong>Attestation is accountability, not endorsement.</strong>{" "}
                 Publishing a record does not ask anyone to trust you. It says
                 who to hold responsible. Receivers and reputation services
-                decide what that is worth — and SwornMail is fail-open by
+                decide what that is worth. SwornMail is also fail-open by
                 design: its absence or failure must never make treatment worse
                 than a receiver&rsquo;s existing default for unattested IPv6,
                 for reputation or for delivery.
@@ -378,7 +378,7 @@ export default function Home() {
             </pre>
 
             <h3 className={H3}>
-              What it looks like when it works — and when it does not
+              What it looks like when it works, and when it does not
             </h3>
             <pre className="code-block mb-4">
               <code>
@@ -501,8 +501,8 @@ export default function Home() {
               Publish <C>t=y</C> and stake nothing.
             </h2>
             <p className={LEDE}>
-              Testing mode is not a flag you have to find. It is what the
-              tooling publishes unless you explicitly turn it off.
+              The tooling publishes testing mode unless you explicitly turn it
+              off.
             </p>
             <div className="grid max-w-[52rem] gap-x-10 gap-y-6 sm:grid-cols-2">
               <p>
@@ -510,23 +510,22 @@ export default function Home() {
                 reported as <C>sworn=none policy.testing=y</C> instead of{" "}
                 <C>pass</C>; a failing check is still reported as a failure.
                 Conforming receivers stake
-                no reputation on them in either direction — not credit, not
+                no reputation on them in either direction, for credit or for
                 blame. You can watch how your traffic would be classified
                 without having accepted accountability for anything.
               </p>
               <p>
                 When you are satisfied, re-run <C>genrecord</C> with{" "}
                 <C>--testing=false</C> and publish the updated record. That
-                single change is the moment the oath is actually taken, and it
-                is entirely yours to make.
+                single change is the moment the oath is taken, and it is
+                entirely yours to make.
               </p>
             </div>
             <div className={NOTE}>
               <p className={PROSE}>
-                This is enforced, not advisory. A testing-mode operator being
-                reported as passing is treated as a conformance bug in this
-                project — the observe-only on-ramp is worthless if
-                implementations score you anyway.
+                This is a conformance rule. A testing-mode operator reported as
+                passing is treated as a bug in this project, because observe-only
+                mode is no use if implementations score you anyway.
               </p>
             </div>
           </div>
@@ -540,8 +539,8 @@ export default function Home() {
             <p className={LEDE}>
               SwornMail replaces nothing. SPF, DKIM and DMARC answer questions
               about a message and the domain it claims; RFC 9977 publishes how
-              address space is divided. SwornMail answers a question none of
-              them ask.
+              address space is divided. None of them says which addresses are
+              one accountable entity.
             </p>
 
             <div className="my-6 overflow-x-auto">
@@ -607,7 +606,7 @@ export default function Home() {
             <div className={NOTE_FLAG}>
               <p className={PROSE}>
                 <strong>“Doesn&rsquo;t SPF already list IPv6 ranges?”</strong> It
-                does — and that is a fair objection to raise first. The
+                does, and it is a fair first objection. The
                 difference is what the range is <em>for</em>. An SPF range
                 authorises hosts for a domain a message claims, and is only
                 meaningful once you have a claimed identity to check it against.
@@ -626,8 +625,7 @@ export default function Home() {
             <p className={LABEL}>Adoption</p>
             <h2 className={H2}>No public deployments yet.</h2>
             <p className={LEDE}>
-              SwornMail is new. We are not going to pretend otherwise on the
-              page where you are deciding whether to believe us.
+              SwornMail is new.
             </p>
 
             <div className="grid max-w-[52rem] gap-x-10 gap-y-6 sm:grid-cols-2">
@@ -639,8 +637,8 @@ export default function Home() {
                     conformance vectors
                   </li>
                   <li>
-                    Two independent implementations — Go and Rust — cross-checked
-                    by a differential harness
+                    Two independent implementations, in Go and Rust,
+                    cross-checked by a differential harness
                   </li>
                   <li>
                     A sender CLI, a Postfix milter, and an rspamd module, all
@@ -708,9 +706,9 @@ export default function Home() {
                   </li>
                   <li>
                     Two implementations agree. A differential harness generates
-                    an adversarial corpus and runs both verifiers over it —
-                    3,155 cases at the default setting, zero accept/reject or
-                    result divergences. A second harness cross-checks record
+                    an adversarial corpus and runs both verifiers over it:
+                    3,155 cases at the default setting, with zero accept/reject
+                    or result divergences. A second harness cross-checks record
                     parsing between the Go and Lua implementations across 266
                     cases, also with zero divergences.
                   </li>
@@ -740,8 +738,8 @@ export default function Home() {
                   </li>
                   <li>
                     The SMTP extension mode needs software that speaks the
-                    extension; a milter cannot advertise it, because milters run
-                    after the command phase.
+                    extension; a milter cannot advertise it, because milters can
+                    watch the SMTP conversation but cannot extend it.
                   </li>
                   <li>
                     Post-quantum signatures are designed for but not yet
@@ -753,11 +751,10 @@ export default function Home() {
 
             <div className={NOTE_FLAG}>
               <p className={PROSE}>
-                The differential figure above is reproducible rather than a
-                marketing number. The corpus size is a parameter of the harness;
-                run it yourself with a larger fuzz count and the divergence
-                count should stay at zero. If it does not, that is a bug worth
-                reporting.
+                You can reproduce the differential figure above. The corpus size
+                is a parameter of the harness: run it yourself with a larger
+                fuzz count and the divergence count should stay at zero. If it
+                does not, please report it as a bug.
               </p>
             </div>
           </div>
@@ -767,10 +764,9 @@ export default function Home() {
         <section id="involved" className={SECTION}>
           <div className={WRAP}>
             <p className={LABEL}>Get involved</p>
-            <h2 className={H2}>The useful thing you can do is disagree with us.</h2>
+            <h2 className={H2}>Tell us where it is wrong.</h2>
             <p className={LEDE}>
-              Especially if you run mail at scale on IPv6, and especially if you
-              think this is wrong.
+              We most want to hear from people who run mail on IPv6 at scale.
             </p>
             <div className="grid gap-x-10 gap-y-6 sm:grid-cols-3">
               <div>
