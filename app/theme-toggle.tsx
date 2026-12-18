@@ -50,17 +50,22 @@ export function ThemeToggle() {
     setOverridden(true);
   }
 
+  // Nothing is rendered until the label is known, so the control never
+  // exists, focusable or not, without an accurate accessible name.
+  if (theme === null) return null;
+
   return (
     <button
       type="button"
       onClick={toggle}
       aria-live="polite"
-      // aria-hidden while the label is unknown, so a screen reader is never
-      // handed a button whose name has not been decided yet.
-      aria-hidden={theme === null}
-      className="theme-toggle cursor-pointer rounded border border-firm px-[0.55rem] py-[0.2rem] text-[0.8125rem] text-muted hover:border-accent hover:text-accent"
+      className="theme-toggle"
     >
-      {theme === "dark" ? "Light" : "Dark"}
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none" />
+      </svg>
+      {theme === "dark" ? "Light theme" : "Dark theme"}
     </button>
   );
 }
