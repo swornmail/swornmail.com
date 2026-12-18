@@ -1,0 +1,4 @@
+# The documented sample Ed25519 PUBLIC key (fNHryB1…HIE=), shown on the home
+# page as `sworn keygen` output and used by the records tests. Public by
+# definition; not a secret.
+tests/records.test.mjs:generic-api-key:35

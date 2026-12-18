@@ -19,9 +19,15 @@
   # script-src carries 'unsafe-inline', which is a real weakening and worth
   # stating rather than burying. A static Next.js export inlines bootstrap
   # scripts whose contents change every build, so neither a nonce (no server)
-  # nor a fixed hash list works without extracting hashes during CI. The page
-  # loads no third-party script and accepts no input, so residual risk is low,
-  # but if this site ever grows a form or an embed, fix this first.
+  # nor a fixed hash list works without extracting hashes during CI. The site
+  # loads no third-party script. Its only forms are the generator and checker
+  # at /records/: they take pasted DNS data, render it only as React text
+  # nodes, never as HTML, and submit nowhere (form-action 'none'). The page
+  # makes no requests of its own; connect-src 'self' still allows same-origin
+  # fetches, which nothing uses today, so tighten it to 'none' if that stays
+  # true. Residual risk is low, but replacing 'unsafe-inline' with
+  # build-generated hashes is the next step before the site grows anything
+  # that renders user input as markup, or an embed.
   Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
 
 # Fingerprinted assets: the filename contains a content hash, so the content

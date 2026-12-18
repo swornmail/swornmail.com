@@ -1,0 +1,94 @@
+.records-sheet { padding-bottom: 4rem; }
+.records-sheet .definition { max-width: 41rem; margin-bottom: .5rem; }
+.privacy, .field-hint, .rec-option small, .record-tags dd { color: var(--color-sub); }
+.privacy { font-size: .94rem; }
+.records-tool { margin-top: clamp(1.6rem, 3vw, 2.75rem); }
+.rec-modes { display: flex; gap: .35rem; border-bottom: 2px solid var(--color-wire); }
+.rec-modes button {
+  color: var(--color-wire); border: 1px solid var(--color-line); border-bottom: 0;
+  font-weight: 600; padding: .4rem 1.35rem; cursor: pointer; border-radius: 3px 3px 0 0;
+}
+.rec-modes button[aria-pressed="true"], .rec-submit {
+  color: var(--color-code-ink); background: var(--color-code); border-color: var(--color-code);
+}
+.rec-modes button:hover, .rec-submit:hover { text-decoration: underline; text-underline-offset: .2em; }
+.rec-columns {
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: start; gap: clamp(1.6rem, 3vw, 3rem); margin-top: 1.65rem;
+}
+.rec-columns form { min-width: 0; }
+.rec-columns h2, .rec-results h3 { font: 400 clamp(1.65rem, 2.3vw, 2.1rem)/1.15 var(--font-serif); letter-spacing: -.025em; }
+.rec-columns h2 { margin-bottom: 1rem; }
+.rec-field { min-width: 0; margin-bottom: 1rem; }
+.rec-field label, .format-name, .rec-option { font-weight: 600; }
+.rec-field label { display: block; }
+.field-hint, .rec-option small, .field-error { font-size: .875rem; line-height: 1.4; }
+.rec-field input, .rec-field textarea, .rec-field select {
+  display: block; width: 100%; border: 1px solid var(--color-wire); border-radius: 3px;
+  background: var(--color-page); padding: .55rem .7rem; font: .94rem/1.4 var(--font-mono); margin-top: .3rem;
+}
+.rec-field select { font-family: var(--font-sans); }
+.rec-field textarea { resize: vertical; }
+.rec-field input::placeholder, .rec-field textarea::placeholder { color: var(--color-sub); opacity: .85; }
+.field-pair { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: .85rem; }
+.field-pair.settings { grid-template-columns: minmax(5rem, .5fr) minmax(0, 1.5fr); }
+.field-error { font-weight: 600; margin-top: .35rem; overflow-wrap: anywhere; }
+.rec-field [aria-invalid="true"] { border: 2px dashed var(--color-ink); }
+.rec-option { display: flex; gap: .65rem; align-items: baseline; margin: .6rem 0; cursor: pointer; line-height: 1.4; }
+.rec-option small { display: block; font-weight: 400; }
+.rec-option input { width: 1rem; height: 1rem; accent-color: var(--color-wire); flex: none; align-self: start; margin-top: .23rem; }
+.rec-option code { font: .85em var(--font-mono); padding-left: .25em; }
+.rec-submit { display: inline-flex; align-items: center; gap: 1rem; padding: .55rem 1rem; margin-top: .7rem; border-radius: 3px; font-weight: 600; cursor: pointer; }
+.rec-submit:focus-visible, .rec-modes button:focus-visible { outline-color: var(--color-wire); }
+.rec-results {
+  border-block: 2px solid var(--color-wire); background: var(--color-plot);
+  padding: clamp(1rem, 2vw, 1.5rem); overflow-wrap: anywhere;
+}
+.rec-results h4 { font-weight: 600; margin-top: 1.3rem; font-size: 1.125rem; }
+.result-summary { margin-top: .5rem; line-height: 1.45; }
+.record-guide { margin: 1.2rem 0 .25rem .2rem; border-left: 2px dotted var(--color-line); }
+.record-guide > div { position: relative; padding-left: 1.35rem; line-height: 1.4; }
+.record-guide > div + div { margin-top: 1rem; }
+.record-guide > div::before {
+  content: ""; position: absolute; left: -4px; top: .55em; border-radius: 50%;
+  background: var(--color-wire); width: 6px; height: 6px;
+}
+.record-guide > div::after { content: ""; position: absolute; left: 0; top: calc(.55em + 2px); width: .85rem; border-top: 2px solid var(--color-wire); }
+.record-guide dt { font-weight: 600; }
+.record-guide dd, .record-tags code { font: .86rem/1.5 var(--font-mono); }
+.record-output { border-top: 1px solid var(--color-line); margin-top: 1.15rem; }
+.format-name { margin: .75rem 0 .25rem; font-size: .875rem; }
+.rec-results .command { display: flex; justify-content: space-between; padding: .55rem; align-items: start; gap: .5rem; }
+.rec-results .command code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .81rem; align-self: center; }
+.rec-results .copy { font-size: .78rem; padding-inline: .45rem; }
+.rec-results .copy-status:empty { min-height: 0; margin: 0; }
+.panel-fields > div { display: grid; grid-template-columns: 3rem minmax(0, 1fr); border-top: 1px dotted var(--color-line); align-items: baseline; padding: .25rem 0; }
+.panel-fields dt { font-size: .85rem; }
+.panel-fields .command { padding: 0; background: transparent; color: var(--color-ink); }
+.panel-fields .copy { border: 1px solid var(--color-line); }
+.rec-results .panel-fields .copy:focus-visible { outline-color: var(--color-wire); }
+.record-notes { list-style: disc; padding-left: 1.1rem; font-size: .9rem; }
+.record-notes li { margin-top: .5rem; white-space: pre-line; }
+.receiver-action { margin: .85rem 0; }
+.record-tags > div { padding: .55rem 0; border-top: 1px solid var(--color-line); }
+.record-tags dd { font-size: .875rem; }
+.rail nav a[aria-current="page"] { font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+html:not(.js) .records-tool { display: none; }
+
+@media (max-width: 66rem) {
+  .rec-columns { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 31rem) {
+  .field-pair, .field-pair.settings { grid-template-columns: 1fr; gap: 0; }
+  .rec-field input, .rec-field textarea, .rec-field select { font-size: 1rem; }
+}
+
+/* A record that parses but probably isn't what its author meant. Framed in
+   the ink colour, not the receiver's yellow, which the trace reserves for
+   the receiver's decision. */
+.record-warning {
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.8rem;
+  border: 1.5px solid var(--color-ink);
+  max-width: 46rem;
+}

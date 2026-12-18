@@ -45,6 +45,11 @@ jobs:
       - name: Install
         run: npm ci
 
+      - name: Test the records tool
+        # The records generator and checker run the protocol's own record
+        # vectors; a parser that drifts from the reference must not ship.
+        run: npm test
+
       - name: Build static export
         run: npm run build
 
@@ -56,6 +61,8 @@ jobs:
           test -f out/index.html || { echo "::error::out/index.html missing"; exit 1; }
           grep -q "SwornMail" out/index.html || { echo "::error::out/index.html has no content"; exit 1; }
           test -f out/_headers || { echo "::error::_headers did not ship; the site would serve with no CSP"; exit 1; }
+          test -f out/records/index.html || { echo "::error::out/records/index.html missing; the records tool did not export"; exit 1; }
+          test -f out/404.html || { echo "::error::out/404.html missing"; exit 1; }
           echo "index.html: $(wc -c < out/index.html) bytes"
 
       - name: Check no external requests crept in
