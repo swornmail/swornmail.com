@@ -6,7 +6,7 @@ name: Public boundary
 # That boundary is currently held by everyone remembering it. This is the
 # backstop: it fails the build if private identifiers appear in a public
 # repository, so a mistake is caught before merge rather than after a reader
-# finds it. A leak here is not revertible in any meaningful sense — the
+# finds it. A leak here is not revertible in any meaningful sense: the
 # content is public the moment it is pushed, and rewriting history does not
 # recall what was already fetched or indexed.
 
@@ -122,7 +122,7 @@ jobs:
           #
           # Scoped to app/, the rendered site. The README is developer-facing
           # and has to be able to state the rule it is enforcing. As of
-          # 2026-08-28 no company name appears in public material at all — the
+          # 2026-08-28 no company name appears in public material at all; the
           # footer credits the maintainer personally.
           # git grep exits 1 for no match and higher when it could not run;
           # only 1 is a clean tree.

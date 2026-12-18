@@ -20,8 +20,8 @@
   # stating rather than burying. A static Next.js export inlines bootstrap
   # scripts whose contents change every build, so neither a nonce (no server)
   # nor a fixed hash list works without extracting hashes during CI. The page
-  # loads no third-party script and accepts no input, so residual risk is low
-  # — but if this site ever grows a form or an embed, fix this first.
+  # loads no third-party script and accepts no input, so residual risk is low,
+  # but if this site ever grows a form or an embed, fix this first.
   Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
 
 # Fingerprinted assets: the filename contains a content hash, so the content

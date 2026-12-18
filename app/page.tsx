@@ -517,8 +517,8 @@ export default function Home() {
               <p>
                 When you are satisfied, re-run <C>genrecord</C> with{" "}
                 <C>--testing=false</C> and publish the updated record. That
-                single change is the moment the oath is taken, and it is
-                entirely yours to make.
+                single change is the moment the oath is taken, and you
+                decide when to make it.
               </p>
             </div>
             <div className={NOTE}>
@@ -664,7 +664,7 @@ export default function Home() {
             </div>
 
             {/*
-              ADOPTERS SECTION — intentionally disabled until there is a real one.
+              ADOPTERS SECTION: intentionally disabled until there is a real one.
 
               To enable: delete this comment wrapper and add real names. Styles
               are deliberately not written yet, so the layout gets designed
@@ -676,11 +676,11 @@ export default function Home() {
 
               <h3 className={H3}>Operators running SwornMail</h3>
               <ul>
-                <li>Operator name — prefix count, since YYYY-MM</li>
+                <li>Operator name: prefix count, since YYYY-MM</li>
               </ul>
               <blockquote>
                 <p>Quote from a named engineer at a real deploying operator.</p>
-                <footer>— Name, Role, Operator</footer>
+                <footer>Name, Role, Operator</footer>
               </blockquote>
             */}
           </div>

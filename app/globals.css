@@ -108,7 +108,7 @@ body {
 @layer components {
   /* Code is the site's main visual content: real terminal output and real DNS
      records. Long lines scroll inside the block so the page itself never
-     scrolls sideways — verified down to a 316px viewport. */
+     scrolls sideways (verified down to a 316px viewport). */
   .code-block {
     background: var(--color-code-bg);
     color: var(--color-code-ink);
@@ -132,7 +132,7 @@ body {
     font-weight: 600;
   }
   /* Reserved for exactly one job: the things an operator should notice in
-     otherwise uniform output — the t=y flag and the observe-only note. Used
+     otherwise uniform output: the t=y flag and the observe-only note. Used
      anywhere else it would spend its meaning. */
   .tok-f {
     color: var(--color-flag);
@@ -165,7 +165,7 @@ body {
   }
 
   /* The /64 scale figure. The hairline is the entire IPv4 address space drawn
-     at the same scale as the bar — except it is about four million times too
+     at the same scale as the bar, except it is about four million times too
      wide to be honest, which is the point the caption makes. */
   .scale-bar {
     height: 2.5rem;
