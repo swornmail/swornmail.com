@@ -697,8 +697,15 @@ export default function Home() {
                 <h3 className={H3}>Settled</h3>
                 <ul className="list-disc pl-[1.1rem] [&>li]:mb-1.5">
                   <li>
-                    The <C>-01</C> wire format is frozen: token bytes, record
-                    syntax, and the conformance vectors are a public contract.
+                    The <C>-01</C> wire format is frozen: token bytes and the
+                    record format do not change, and conformance vectors are
+                    only ever appended. Within <C>-01</C>, what verifiers
+                    accept has been corrected, for example where two
+                    implementations read the same record differently; the{" "}
+                    <a href="https://github.com/swornmail/spec/blob/main/CHANGELOG.md" className={LINK}>
+                      spec changelog
+                    </a>{" "}
+                    lists each change.
                   </li>
                   <li>
                     123 conformance vectors (74 token, 39 record, 10 policy
