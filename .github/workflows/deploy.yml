@@ -5,7 +5,7 @@ name: Deploy
 #
 # The build deliberately stays in GitHub Actions rather than using Pages'
 # native Git integration. Pages would build the site itself and publish it
-# without the checks in this file or in public-boundary.yml ever running —
+# without the checks in this file or in public-boundary.yml ever running,
 # so the guards would exist but would not gate anything. Building here and
 # publishing with wrangler keeps them in the path.
 on:
@@ -182,7 +182,7 @@ jobs:
 
       - name: Check no local tooling state leaked into the export
         # A manual `wrangler pages deploy out` run from a working copy would
-        # publish whatever sits in out/, dot-directories included — wrangler is
+        # publish whatever sits in out/, dot-directories included; wrangler is
         # not relied on to filter this out, because that behaviour was never
         # confirmed. CI always builds out/ fresh from a clean checkout, so this
         # should never fire here; it exists to catch a stale or locally-built
@@ -242,5 +242,5 @@ jobs:
         # A green run that silently published nothing is worse than a red one.
         if: env.CF_TOKEN == '' || env.CF_ACCOUNT == ''
         run: |
-          echo "::warning::CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is not set — the site was built and verified but NOT published."
+          echo "::warning::CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is not set; the site was built and verified but NOT published."
 

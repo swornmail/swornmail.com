@@ -1,6 +1,6 @@
 Copyright 2026 Val Kafedzhy (https://vkafed.com)
 
-The content of this site — its text, layout and styling — is licensed under
+The content of this site (its text, layout and styling) is licensed under
 the Apache License, Version 2.0, matching the SwornMail protocol repositories.
 
     http://www.apache.org/licenses/LICENSE-2.0
